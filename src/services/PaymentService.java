@@ -1,14 +1,48 @@
 package services;
 
-/**
- * OWNER: Member 8
- * PURPOSE: Simulated payment. No real gateway.
- *
- * TODO:
- *  - processPayment(amount, method) -> success/failure result
- *
- * RULES: keep fields private. Agree on signatures in docs/Class-Design.md BEFORE coding.
- */
+import enums.PaymentStatus;
+import interfaces.PaymentMethod;
+import models.Payment;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class PaymentService {
-    // write your code here
+
+    private final List<Payment> payments = new ArrayList<>();
+    private int nextId = 1;
+
+    /**
+     * Processes a simulated payment and returns the resulting Payment.
+     * Status is SUCCESS or FAILED. Throws IllegalArgumentException for
+     * invalid input (amount <= 0 or null method).
+     */
+    public Payment processPayment(double amount, PaymentMethod method) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Amount must be greater than zero.");
+        }
+        if (method == null) {
+            throw new IllegalArgumentException("Payment method is required.");
+        }
+
+        boolean success = method.pay(amount);
+        PaymentStatus status = success ? PaymentStatus.SUCCESS : PaymentStatus.FAILED;
+
+        Payment payment = new Payment(nextId++, amount, method.getClass().getSimpleName(), status);
+        payments.add(payment);
+        return payment;
+    }
+
+    public Payment getPaymentById(int id) {
+        for (Payment p : payments) {
+            if (p.getId() == id) {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    public List<Payment> getAllPayments() {
+        return new ArrayList<>(payments);
+    }
 }

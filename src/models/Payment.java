@@ -1,14 +1,50 @@
 package models;
 
-/**
- * OWNER: Member 8
- * PURPOSE: Simulated payment record.
- *
- * TODO:
- *  - fields: id, amount, method, PaymentStatus
- *
- * RULES: keep fields private. Agree on signatures in docs/Class-Design.md BEFORE coding.
- */
+import enums.PaymentStatus;
+
 public class Payment {
-    // write your code here
+
+    private int id;
+    private double amount;
+    private String paymentMethod;
+    private PaymentStatus paymentStatus;
+
+    public Payment(int id, double amount, String paymentMethod, PaymentStatus paymentStatus) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Amount must be greater than zero.");
+        }
+        if (paymentMethod == null || paymentMethod.trim().isEmpty()) {
+            throw new IllegalArgumentException("Payment method cannot be empty.");
+        }
+        this.id = id;
+        this.amount = amount;
+        this.paymentMethod = paymentMethod;
+        this.paymentStatus = paymentStatus;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
+
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public PaymentStatus getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public void setPaymentStatus(PaymentStatus paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
+
+    @Override
+    public String toString() {
+        return "Payment{id=" + id + ", amount=" + amount
+                + ", method=" + paymentMethod + ", status=" + paymentStatus + "}";
+    }
 }
