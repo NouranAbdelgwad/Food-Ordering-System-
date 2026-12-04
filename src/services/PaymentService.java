@@ -1,6 +1,7 @@
 package services;
 
 import enums.PaymentStatus;
+import exceptions.AppException;
 import interfaces.PaymentMethod;
 import models.Payment;
 
@@ -14,15 +15,15 @@ public class PaymentService {
 
     /**
      * Processes a simulated payment and returns the resulting Payment.
-     * Status is SUCCESS or FAILED. Throws IllegalArgumentException for
+     * Status is SUCCESS or FAILED. Throws AppException for
      * invalid input (amount <= 0 or null method).
      */
-    public Payment processPayment(double amount, PaymentMethod method) {
+    public Payment processPayment(double amount, PaymentMethod method) throws AppException {
         if (amount <= 0) {
-            throw new IllegalArgumentException("Amount must be greater than zero.");
+            throw new AppException("Amount must be greater than zero.");
         }
         if (method == null) {
-            throw new IllegalArgumentException("Payment method is required.");
+            throw new AppException("Payment method is required.");
         }
 
         boolean success = method.pay(amount);

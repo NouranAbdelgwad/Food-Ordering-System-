@@ -1,6 +1,7 @@
 package models;
 
 import enums.PaymentStatus;
+import exceptions.AppException;
 
 public class Payment {
 
@@ -9,12 +10,13 @@ public class Payment {
     private String paymentMethod;
     private PaymentStatus paymentStatus;
 
-    public Payment(int id, double amount, String paymentMethod, PaymentStatus paymentStatus) {
+    public Payment(int id, double amount, String paymentMethod, PaymentStatus paymentStatus)
+            throws AppException {
         if (amount <= 0) {
-            throw new IllegalArgumentException("Amount must be greater than zero.");
+            throw new AppException("Amount must be greater than zero.");
         }
         if (paymentMethod == null || paymentMethod.trim().isEmpty()) {
-            throw new IllegalArgumentException("Payment method cannot be empty.");
+            throw new AppException("Payment method cannot be empty.");
         }
         this.id = id;
         this.amount = amount;
