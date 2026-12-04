@@ -1,5 +1,6 @@
 import exceptions.AppException;
 import models.Cart;
+import repositories.FoodRepository;
 import services.CartService;
 import services.FoodService;
 
@@ -19,11 +20,10 @@ public class CartTest {
     public static void main(String[] args) {
         System.out.println("=== Member 6: Cart tests ===");
 
-        FoodService foodService = new FoodService();
-        // NOTE: adapt these 3 lines to Member 4's real way of adding food
-        foodService.put(new models.FoodItem(1, "Burger", 50.0, 10));
-        foodService.put(new models.FoodItem(2, "Fries", 20.0, 10));
-        foodService.put(new models.FoodItem(3, "Pizza", 100.0, 20)); // other restaurant
+        FoodService foodService = new FoodService(new FoodRepository(), id -> true);
+        foodService.addFood("Burger", "Beef burger", 50.0, 10);  // id 1
+        foodService.addFood("Fries", "Crispy fries", 20.0, 10);  // id 2
+        foodService.addFood("Pizza", "Cheese pizza", 100.0, 20); // id 3, other restaurant
         CartService cartService = new CartService(foodService);
         int customer = 1;
 
