@@ -1,6 +1,7 @@
 package services;
 
 import exceptions.AppException;
+import exceptions.NotFoundException;
 import models.Cart;
 import models.CartItem;
 import models.FoodItem;
@@ -18,7 +19,12 @@ public class CartService {
 
     public void addItem(int customerId, int foodId, int quantity) {
         checkQuantity(quantity);
-        FoodItem food = foodService.getFoodById(foodId); // throws AppException if unknown
+        FoodItem food;
+        try {
+            food = foodService.getFoodById(foodId);
+        } catch (NotFoundException e) {
+            throw new AppException(e.getMessage());
+        }
         Cart cart = getCart(customerId);
         if (!cart.isEmpty() && cart.getRestaurantId() != food.getRestaurantId()) {
             throw new AppException("Your cart has items from another restaurant. "
