@@ -12,3 +12,4 @@ package models;
 public class Payment {
     // write your code here
 }
+

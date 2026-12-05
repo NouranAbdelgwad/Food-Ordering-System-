@@ -13,3 +13,4 @@ package interfaces;
 public interface PaymentMethod {
     // write your code here
 }
+
