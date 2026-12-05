@@ -2,14 +2,16 @@ package models;
 
 /**
  * OWNER: Member 2
- * PURPOSE: Admin account.
- *
- * TODO:
- *  - extends User
- *  - constructor calling super(...)
- *
- * RULES: keep fields private. Agree on signatures in docs/Class-Design.md BEFORE coding.
+ * PURPOSE: Admin user role.
  */
 public class Admin extends User {
-    // write your code here
+
+    public Admin(int id, String username, String password, String name) {
+        super(id, username, password, name);
+    }
+
+    @Override
+    public void displayDashboard() {
+        System.out.println("=== Admin Dashboard: Welcome, " + getName() + " ===");
+    }
 }
