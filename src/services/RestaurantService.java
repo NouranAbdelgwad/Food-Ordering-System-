@@ -24,7 +24,7 @@ public class RestaurantService {
     }
 
     public Restaurant addRestaurant(int id, String name, String cuisine,
-                                     String address, double rating) {
+            String address, double rating) {
 
         validateId(id);
         validateFields(name, cuisine, address, rating);
@@ -34,8 +34,7 @@ public class RestaurantService {
                     "A restaurant with ID " + id + " already exists.");
         }
 
-        Restaurant restaurant =
-                new Restaurant(id, name, cuisine, address, rating);
+        Restaurant restaurant = new Restaurant(id, name, cuisine, address, rating);
 
         repository.add(restaurant);
         return restaurant;
@@ -54,8 +53,8 @@ public class RestaurantService {
     }
 
     public Restaurant updateRestaurant(int id, String name,
-                                       String cuisine, String address,
-                                       double rating) {
+            String cuisine, String address,
+            double rating) {
 
         validateId(id);
         validateFields(name, cuisine, address, rating);
@@ -65,8 +64,7 @@ public class RestaurantService {
                     "No restaurant found with ID " + id + ".");
         }
 
-        Restaurant updated =
-                new Restaurant(id, name, cuisine, address, rating);
+        Restaurant updated = new Restaurant(id, name, cuisine, address, rating);
 
         repository.update(updated);
         return updated;
@@ -99,7 +97,7 @@ public class RestaurantService {
     }
 
     private void validateFields(String name, String cuisine,
-                                String address, double rating) {
+            String address, double rating) {
 
         if (name == null || name.trim().isEmpty()) {
             throw new AppException("Restaurant name must not be empty.");

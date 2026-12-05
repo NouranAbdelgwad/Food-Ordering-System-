@@ -5,15 +5,17 @@ import models.Admin;
 import models.Customer;
 import models.User;
 import repositories.UserRepository;
+
 /**
  * OWNER: Member 2
  * PURPOSE: Login/logout/role check. NO printing or Scanner.
  *
  * TODO:
- *  - login(username,password), logout(), getCurrentUser(), isAdmin()
- *  - throw AppException on invalid login
+ * - login(username,password), logout(), getCurrentUser(), isAdmin()
+ * - throw AppException on invalid login
  *
- * RULES: keep fields private. Agree on signatures in docs/Class-Design.md BEFORE coding.
+ * RULES: keep fields private. Agree on signatures in docs/Class-Design.md
+ * BEFORE coding.
  */
 public class AuthService {
     private final UserRepository userRepository;
@@ -24,7 +26,6 @@ public class AuthService {
         seedDefaultUsers();
     }
 
-    // حسابات افتراضية جاهزة لتجربة البرنامج فور التشغيل
     private void seedDefaultUsers() {
         if (userRepository.findAll().isEmpty()) {
             userRepository.save(new Admin(1, "admin", "admin123", "System Admin"));
@@ -46,7 +47,8 @@ public class AuthService {
         return currentUser;
     }
 
-    public Customer registerCustomer(String username, String password, String name, String phone, String address) throws AppException {
+    public Customer registerCustomer(String username, String password, String name, String phone, String address)
+            throws AppException {
         if (userRepository.existsByUsername(username)) {
             throw new AppException("Username already exists.");
         }
