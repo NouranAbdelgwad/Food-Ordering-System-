@@ -1,15 +1,32 @@
 package models;
 
-/**
- * OWNER: Member 6
- * PURPOSE: One line in a cart.
- *
- * TODO:
- *  - fields: FoodItem, quantity
- *  - getSubtotal()
- *
- * RULES: keep fields private. Agree on signatures in docs/Class-Design.md BEFORE coding.
- */
 public class CartItem {
-    // write your code here
+    private final FoodItem foodItem;
+    private int quantity;
+
+    public CartItem(FoodItem foodItem, int quantity) {
+        if (foodItem == null) {
+            throw new IllegalArgumentException("Food item cannot be null.");
+        }
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be greater than 0.");
+        }
+        this.foodItem = foodItem;
+        this.quantity = quantity;
+    }
+
+    public FoodItem getFoodItem() { return foodItem; }
+
+    public int getQuantity() { return quantity; }
+
+    public void setQuantity(int quantity) {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be greater than 0.");
+        }
+        this.quantity = quantity;
+    }
+
+    public double getSubtotal() {
+        return foodItem.getPrice() * quantity;
+    }
 }
