@@ -74,9 +74,9 @@ public class CustomerMenu {
                     default:
                         System.out.println("Invalid option. Please choose a number from the menu.");
                 }
-            }  catch (AppException | IllegalArgumentException e) {
+            } catch (AppException | NotFoundException | IllegalArgumentException e) {
                 System.out.println("Error: " + e.getMessage());
-                }
+            }
         }
     }
 
@@ -326,11 +326,11 @@ public class CustomerMenu {
     }
 
     private void printOrder(Order order) {
-        System.out.println("--- Order #" + order.getId() + " | " + order.getStatus() + " ---");
+        System.out.println("Order #" + order.getId() + " | " + order.getStatus()
+                + " | Total: " + money(order.getTotal()));
         for (OrderItem item : order.getItems()) {
-            System.out.println("  " + item.getFoodItemName() + " x" + item.getQuantity()
-                    + " @ " + money(item.getUnitPrice()) + " = " + money(item.getSubtotal()));
+            System.out.println("   - " + item.getFoodItemName() + " x" + item.getQuantity()
+                    + " @ " + money(item.getUnitPrice()));
         }
-        System.out.println("  Total: " + money(order.getTotal()));
     }
 }
