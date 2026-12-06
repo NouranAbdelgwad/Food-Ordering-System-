@@ -32,7 +32,8 @@ public class AppContext {
     // ---- Services ----
     private final AuthService authService = new AuthService(userRepository);
     private final RestaurantService restaurantService = new RestaurantService(restaurantRepository);
-    private final FoodService foodService = new FoodService(foodRepository, restaurantRepository);
+    private final FoodService foodService = new FoodService(foodRepository,
+            id -> restaurantRepository.findById(id).isPresent());
     private final CustomerService customerService = new CustomerService(userRepository);
     private final CartService cartService = new CartService(foodService);
     private final PaymentService paymentService = new PaymentService();
