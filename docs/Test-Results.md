@@ -1,10 +1,14 @@
 # Test Results (Member 10)
 
-## Restaurant Management Tests
+## Scope
+
+This document records the test evidence collected for the Online Food Ordering System. Member 10's implementation responsibility is `src/ui/console/AdminMenu.java`; test coordination includes recording the available unit-test results and Admin-menu verification. Existing service test results below are retained as team test evidence and are not a request for Member 10 to re-test or re-implement other members' modules.
+
+## Restaurant Management Unit Tests
 
 **Test File:** `tests/RestaurantServiceTest.java`
 **Test Date:** 2026-12-06
-**Test Result:** 27 Passed, 0 Failed
+**Recorded Result:** 27 Passed, 0 Failed
 
 | Scenario | Expected | Actual | Pass? |
 |---|---|---|---|
@@ -21,34 +25,18 @@
 | Invalid restaurant data | Reject invalid data | Exception thrown | Yes |
 | Duplicate restaurant ID | Reject duplicate ID | Exception thrown | Yes |
 
-### Test Execution Summary
-
-- **Total Checks:** 27
-- **Passed:** 27
-- **Failed:** 0
-- **Result:** All checks passed.
-
 ### Test Scope
 
 - Restaurant creation and listing.
 - Searching and finding restaurants.
 - Updating and deleting restaurants.
-- Input validation.
-- Duplicate restaurant ID validation.
-- Handling nonexistent restaurant IDs.
+- Input validation, duplicate IDs, and nonexistent IDs.
 
-## Food Management Tests
+## Food Management Unit Tests
 
 **Test File:** `tests/FoodServiceTest.java`
 **Test Date:** 2026-12-06
-**Test Result:** 54 Passed, 0 Failed
-
-### Test Execution Summary
-
-- **Total Checks:** 54
-- **Passed:** 54
-- **Failed:** 0
-- **Result:** All checks passed.
+**Recorded Result:** 54 Passed, 0 Failed
 
 ### Test Scope
 
@@ -61,11 +49,11 @@
 - Edge cases for names, descriptions, and prices.
 - Repository and service behavior.
 
-## Customer Management Tests
+## Customer Management Unit Tests
 
 **Test File:** `tests/CustomerTest.java`
 **Test Date:** 2026-12-06
-**Test Result:** 12 Passed, 0 Failed
+**Recorded Result:** 12 Passed, 0 Failed
 
 | Scenario | Expected | Actual | Pass? |
 |---|---|---|---|
@@ -82,38 +70,22 @@
 | Delete customer | Remove the customer | Customer deleted | Yes |
 | Delete admin as customer | Reject admin deletion | Exception thrown | Yes |
 
-### Test Execution Summary
-
-- **Total Checks:** 12
-- **Passed:** 12
-- **Failed:** 0
-- **Result:** All checks passed.
-
 ### Test Scope
 
-- Retrieving customer profiles.
-- Handling nonexistent customer IDs.
+- Retrieving customer profiles and handling nonexistent IDs.
 - Preventing admin accounts from being treated as customers.
-- Updating customer profile information.
+- Updating customer profile information and preserving username.
 - Validating customer name, phone, and address.
-- Preserving data after failed updates.
 - Listing customers while excluding admin accounts.
 - Customer deletion behavior.
 
-**Note:** Customer deletion was tested, but its inclusion in the final project still requires team confirmation.
+**Note:** Customer deletion was tested; its inclusion in the final project still requires team confirmation.
 
-## Order Management Tests
+## Order Management Unit Tests
 
 **Test File:** `tests/OrderTest.java`
 **Test Date:** 2026-12-06
-**Test Result:** 28 Passed, 0 Failed
-
-### Test Execution Summary
-
-- **Total Checks:** 28
-- **Passed:** 28
-- **Failed:** 0
-- **Result:** All checks passed.
+**Recorded Result:** 28 Passed, 0 Failed
 
 ### Test Scope
 
@@ -128,11 +100,11 @@
 - Handling unknown order IDs.
 - Handling payment failures and invalid payment methods.
 
-## Authentication Tests
+## Authentication Unit Tests
 
 **Test File:** `tests/AuthTest.java`
 **Test Date:** 2026-12-06
-**Test Result:** 7 Passed, 0 Failed (7 visible PASS checks; the test output does not print a numeric summary)
+**Recorded Result:** 7 visible PASS checks. The test output did not print a numeric Passed/Failed summary.
 
 ### Test Scope
 
@@ -143,18 +115,11 @@
 - Rejecting duplicate usernames.
 - Rejecting an empty username.
 
-## Cart Tests
+## Cart Unit Tests
 
 **Test File:** `tests/CartTest.java`
 **Test Date:** 2026-12-06
-**Test Result:** 14 Passed, 0 Failed
-
-### Test Execution Summary
-
-- **Total Checks:** 14
-- **Passed:** 14
-- **Failed:** 0
-- **Result:** All checks passed.
+**Recorded Result:** 14 Passed, 0 Failed
 
 ### Test Scope
 
@@ -164,28 +129,48 @@
 - Rejecting zero and negative quantities.
 - Handling unknown food IDs and items not in the cart.
 - Preventing items from different restaurants from being mixed in one cart.
-- Clearing the cart.
-- Allowing another restaurant after the cart is cleared.
+- Clearing the cart and allowing another restaurant after the cart is cleared.
 - Keeping each customer's cart separate.
 
-## Overall Test Execution Summary
+## AdminMenu Manual Verification
 
-| Test Area | Total Checks | Passed | Failed |
+The following manual checks were observed during the application run and are specific to Member 10's Admin console:
+
+| Area | Verification | Recorded outcome |
+|---|---|---|
+| Application compilation | Compile all Java source files | Completed without compiler errors |
+| Admin access | Log in using the Admin account and open Admin Menu | Successful; Admin Menu displayed |
+| Restaurant listing | Display existing restaurants | Successful; restaurant records displayed |
+| Restaurant search | Search by restaurant name | Successful; matching restaurant displayed |
+| Restaurant update | Update an existing restaurant | Successful; updated value displayed |
+| Restaurant creation | Add a test restaurant and search for it | Successful; new restaurant found |
+| Restaurant deletion | Confirm deletion of the test restaurant | Successful; test restaurant no longer appeared in the list |
+| Food management | Admin-menu food operations | User confirmed the previously completed tests were successful; individual console outputs are not reproduced here |
+
+**Evidence limitation:** The current record does not contain enough observed console output to claim that every Customer Management and Order Management Admin-menu screen was manually verified. Their service-level unit-test results are recorded separately above.
+
+## Overall Recorded Unit-Test Summary
+
+| Test Area | Recorded Checks | Passed / Visible PASS | Failed |
 |---|---:|---:|---:|
 | Restaurant Management | 27 | 27 | 0 |
 | Food Management | 54 | 54 | 0 |
 | Customer Management | 12 | 12 | 0 |
 | Order Management | 28 | 28 | 0 |
-| Authentication | 7 | 7 | 0 |
+| Authentication | 7 visible PASS | 7 visible PASS | Not numerically reported |
 | Cart | 14 | 14 | 0 |
-| **Total** | **142** | **142** | **0** |
+| **Total with numeric summaries** | **135** | **135** | **0** |
+| **Additional visible Authentication checks** | **7** | **7** | **Not numerically reported** |
 
-**Overall Unit Test Result:** All 142 observed checks passed across the six executed test classes.
+**Recorded result:** 135 checks passed across the five test classes that printed numeric summaries, plus 7 visible PASS checks in `AuthTest.java`. The previous combined figure of 142 passed checks is retained only as a count of all observed passing checks; it should not be interpreted as six independently printed numeric summaries.
 
-## Limitations and Pending Integration
+## Current Status and Remaining Evidence
 
-- The six test classes listed above were compiled and executed individually.
-- `AdminMenu.java` compilation is currently blocked because `AppContext.java` does not yet provide the required getters: `getAuthService()`, `getRestaurantService()`, `getFoodService()`, `getCustomerService()`, and `getOrderService()`.
-- AdminMenu console interaction and full application integration have not yet been verified.
+- The complete Java source tree compiled successfully; the earlier note claiming that `AdminMenu.java` was blocked by missing `AppContext` getters is obsolete.
+- Admin login and display of the Admin Menu were verified in the running application.
+- Restaurant management manual checks were completed successfully.
+- Food management manual tests were completed successfully according to the user's confirmation; no repeat testing is requested.
+- The existing six unit-test records are preserved as previously recorded evidence; they are not being rerun as part of this update.
 - Customer deletion behavior was tested, but its inclusion in the final project still requires team confirmation.
-- The test output for `AuthTest.java` displayed seven PASS checks but did not print a numeric Passed/Failed summary; the overall table counts those seven visible PASS checks.
+- The AuthTest output displayed seven PASS checks but did not print a numeric Passed/Failed summary.
+- Do not mark Customer Management or Order Management Admin-menu manual flows as verified unless their console evidence is available.
