@@ -66,3 +66,39 @@ public class LoginMenu {
     private void handleRegister() {
         String username = readNonEmpty("Username: ");
         String password = readNonEmpty("Password: ");
+        String name = readNonEmpty("Full name: ");
+        String phone = readNonEmpty("Phone: ");
+        String address = readNonEmpty("Address: ");
+        try {
+            authService.registerCustomer(username, password, name, phone, address);
+            System.out.println("Registration successful. You can log in now.");
+        } catch (AppException | IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+    // ---------- input helpers ----------
+
+    private String readNonEmpty(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String value = scanner.nextLine().trim();
+            if (!value.isEmpty()) {
+                return value;
+            }
+            System.out.println("This field cannot be empty.");
+        }
+    }
+
+    private int readInt(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String value = scanner.nextLine().trim();
+            try {
+                return Integer.parseInt(value);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid whole number.");
+            }
+        }
+    }
+}

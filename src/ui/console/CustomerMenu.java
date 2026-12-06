@@ -325,4 +325,12 @@ public class CustomerMenu {
         System.out.println("Total: " + money(cartService.calculateTotal(customerId())));
     }
 
-    private void printOrder(Order order) 
+    private void printOrder(Order order) {
+        System.out.println("Order #" + order.getId() + " | " + order.getStatus()
+                + " | Total: " + money(order.getTotal()));
+        for (OrderItem item : order.getItems()) {
+            System.out.println("   - " + item.getFoodItemName() + " x" + item.getQuantity()
+                    + " @ " + money(item.getUnitPrice()));
+        }
+    }
+}
