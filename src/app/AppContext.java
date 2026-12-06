@@ -1,31 +1,69 @@
 package app;
 
+import repositories.FoodRepository;
+import repositories.OrderRepository;
+import repositories.RestaurantRepository;
+import repositories.UserRepository;
+import services.AuthService;
+import services.CartService;
+import services.CustomerService;
+import services.FoodService;
+import services.OrderService;
+import services.PaymentService;
+import services.RestaurantService;
+
 /**
  * OWNER: Member 1.
- * The ONE place where repositories and services are created. Everyone gets them from here,
- * so all screens share the same data. Never write "new XRepository()" anywhere else.
+ * The ONE place where repositories and services are created. Everyone gets them
+ * from here, so all screens share the same data.
+ * Never write "new XRepository()" anywhere else.
  *
- * HOW TO USE: when your class is merged and compiles, UNCOMMENT your lines
- * (field, creation in constructor, getter). Keep the order: repositories first, then services.
+ * ORDER MATTERS: repositories first, then services that need only repositories,
+ * then services that need other services.
  */
 public class AppContext {
 
-    // --- Repositories (Members 2,3,4,7) ---
-    // private final repositories.UserRepository userRepository;
-    // private final repositories.RestaurantRepository restaurantRepository;
-    // private final repositories.FoodRepository foodRepository;
-    // private final repositories.OrderRepository orderRepository;
+    // ---- Repositories ----
+    private final UserRepository userRepository = new UserRepository();
+    private final RestaurantRepository restaurantRepository = new RestaurantRepository();
+    private final FoodRepository foodRepository = new FoodRepository();
+    private final OrderRepository orderRepository = new OrderRepository();
 
-    // --- Services (Members 2-8) ---
-    // private final services.AuthService authService;
-    // private final services.RestaurantService restaurantService;
-    // ... add the rest the same way
+    // ---- Services ----
+    private final AuthService authService = new AuthService(userRepository);
+    private final RestaurantService restaurantService = new RestaurantService(restaurantRepository);
+    private final FoodService foodService = new FoodService(foodRepository, restaurantRepository);
+    private final CustomerService customerService = new CustomerService(userRepository);
+    private final CartService cartService = new CartService(foodService);
+    private final PaymentService paymentService = new PaymentService();
+    private final OrderService orderService = new OrderService(orderRepository, cartService, paymentService, authService);
 
-    public AppContext() {
-        // userRepository = new repositories.UserRepository();
-        // authService = new services.AuthService(userRepository);
-        // (pass the repositories each service needs through its constructor)
+    // ---- Getters (the UI classes use these) ----
+    public AuthService getAuthService() {
+        return authService;
     }
 
-    // public services.AuthService getAuthService() { return authService; }
+    public RestaurantService getRestaurantService() {
+        return restaurantService;
+    }
+
+    public FoodService getFoodService() {
+        return foodService;
+    }
+
+    public CustomerService getCustomerService() {
+        return customerService;
+    }
+
+    public CartService getCartService() {
+        return cartService;
+    }
+
+    public PaymentService getPaymentService() {
+        return paymentService;
+    }
+
+    public OrderService getOrderService() {
+        return orderService;
+    }
 }

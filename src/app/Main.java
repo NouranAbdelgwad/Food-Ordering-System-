@@ -9,5 +9,6 @@ public class Main {
         AppContext ctx = new AppContext();
         System.out.println("Online Food Ordering System - skeleton runs!");
         // TODO (Member 1, stage 4): new ui.console.LoginMenu(ctx).start();
+        
     }
 }
