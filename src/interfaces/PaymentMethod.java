@@ -1,15 +1,33 @@
 package interfaces;
 
-/**
- * OWNER: Member 8
- * PURPOSE: Payment strategy (polymorphism).
- *
- * TODO:
- *  - add: boolean pay(double amount);
- *  - create CashPayment and CardPayment classes that implement it
- *
- * RULES: keep fields private. Agree on signatures in docs/Class-Design.md BEFORE coding.
- */
+
 public interface PaymentMethod {
-    // write your code here
+    boolean pay(double amount);
+
+    // ---------- Cash ----------
+    class CashPayment implements PaymentMethod {
+
+        @Override
+        public boolean pay(double amount) {
+            return amount > 0;
+        }
+    }
+
+    // ---------- Card ----------
+    class CardPayment implements PaymentMethod {
+
+        private final String cardNumber;
+
+        public CardPayment(String cardNumber) {
+            this.cardNumber = cardNumber;
+        }
+
+        @Override
+        public boolean pay(double amount) {
+            if (amount <= 0) {
+                return false;
+            }
+            return cardNumber != null && cardNumber.matches("\\d{16}");
+        }
+    }
 }
